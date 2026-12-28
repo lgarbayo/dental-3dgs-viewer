@@ -8,31 +8,46 @@ redistribuye.
 
 ## Ficheros publicados en este repositorio
 
-### `public/trained_3dgs.ply` — Teeth3DS+
+### `public/poseidon3d_000111_lower.ply` — Poseidon3D
 
-- **Fuente**: [Teeth3DS+](https://github.com/abenhamadou/3DTeethSeg_MICCAI_Challenges),
-  Ben-Hamadou et al., *MICCAI 3DTeethSeg'22 challenge*.
-- **Licencia del dataset**: **CC BY 4.0**.
-- **Qué es este fichero**: campo de gaussianas entrenado sobre vistas sintéticas
-  del caso `01A6GW4A_lower`. Obra derivada.
+- **Fuente**: [Poseidon3D](https://zenodo.org/records/15608906), caso `000111`. T. Kubík y
+  M. Španěl, *LMVSegRNN and Poseidon3D: Addressing Challenging Teeth Segmentation Cases in
+  3D Dental Surface Orthodontic Scans*, Bioengineering 11(10), 1014, 2024.
+  <https://doi.org/10.3390/bioengineering11101014>
+- **Licencia del dataset**: [**CC BY 4.0**](https://creativecommons.org/licenses/by/4.0/).
+- **Qué es este fichero**: campo de gaussianas entrenado sobre vistas sintéticas de la
+  malla. Obra derivada.
+- **Qué se ha cambiado**: se quitó el zócalo y parte de la encía, se centró y giró, y se
+  coloreó en dos tonos con las etiquetas de diente y encía del conjunto. El color no está
+  medido. Todo lo hace [`scripts/campo_poseidon3d.py`](scripts/campo_poseidon3d.py).
 - **Condiciones**: atribución obligatoria, que es lo que hace esta entrada. No
   hay cláusula de compartir-igual ni restricción comercial.
 
 ### `public/bite2text_f1980_lower.ply` — Bite2Text
 
 - **Fuente**: **Bite2Text** (UNIMORE / Universidad de Ferrara), caso `F1980`.
-- **Licencia del dataset**: **CC BY-SA 4.0**.
+- **Licencia del dataset**: **CC BY-NC-SA 4.0**. La [web](https://ditto.ing.unimore.it/bite2text)
+  del conjunto dice eso y su artículo dice CC BY-SA 4.0; se aplica la más restrictiva
+  (comprobado el 2026-12-27).
 - **Qué es este fichero**: campo de gaussianas entrenado a partir del escaneo STL
   del caso, con el color muestreado de sus fotos intraorales. Obra derivada
   («adapted material» en los términos de la licencia).
-- **Condiciones**: atribución **y compartir-igual**. En consecuencia, este `.ply`
-  **se redistribuye bajo CC BY-SA 4.0**, no bajo la MIT del código. Quien lo
-  reutilice o lo modifique tiene que mantener esa misma licencia y citar a
+- **Condiciones**: atribución, **sin uso comercial y compartir-igual**. En consecuencia,
+  este `.ply` **se redistribuye bajo CC BY-NC-SA 4.0**, no bajo la MIT del código. Quien
+  lo reutilice o lo modifique tiene que mantener esa misma licencia y citar a
   Bite2Text.
 
-  > Texto de la licencia: <https://creativecommons.org/licenses/by-sa/4.0/>
+  > Texto de la licencia: <https://creativecommons.org/licenses/by-nc-sa/4.0/>
 
 ## Datos que **no** se publican aquí, y por qué
+
+### Teeth3DS+
+
+- **Licencia**: **CC BY-NC-ND 4.0** — no comercial y **sin obras derivadas**, según el
+  [repositorio del conjunto](https://github.com/abenhamadou/3DTeethSeg22_challenge).
+- **Consecuencia**: hasta el 2026-12-28 este visor servía `public/trained_3dgs.ply`,
+  entrenado con el caso `01A6GW4A_lower`, porque aquí constaba CC BY 4.0 por error. Se ha
+  retirado y lo sustituye el campo de Poseidon3D.
 
 ### Cohorte ToothFairy (DITTO, UNIMORE)
 

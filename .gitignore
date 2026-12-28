@@ -29,4 +29,4 @@ public/*.ply
 # fichero del proveedor por un hash— pero dato clinico seudonimizado sigue siendo dato
 # clinico, y este repo es publico.
 public/*.stl
-public/histora_twin*.json
+public/histora_*.json

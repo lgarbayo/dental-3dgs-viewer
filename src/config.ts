@@ -308,9 +308,10 @@ export const CASOS: CasoConfig[] = [
     // `git add -f public/histora_recesion_lower.ply`, y cambiar esta linea.
     datos: 'restringidos',
     ply: 'histora_recesion_lower.ply',
-    // Las cotas NO se dibujan todavia. `src/Cotas.ts` y el JSON estan hechos y
-    // probados; falta decidir que se ensena, porque una cifra por seccion no es
-    // fiable de una en una — solo lo es su agregado. Reactivar es descomentar:
+    // Las cotas NO se dibujan todavia. `src/Cotas.ts` esta hecho y probado; falta decidir
+    // que se ensena, porque una cifra por seccion no es fiable de una en una — solo lo es
+    // su agregado. El JSON son medidas de un paciente real, asi que tampoco se publica:
+    // vive en local y `.gitignore` lo bloquea. Reactivar es ponerlo en `public/` y descomentar:
     // cotas: 'histora_recesion_lower_cotas.json',
     primitivas: 80_618,
     // Este caso NO viene de un entrenamiento: no hay vistas, ni iteraciones, ni PSNR

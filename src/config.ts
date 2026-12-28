@@ -5,7 +5,8 @@ import type { EncuadreJSON } from './Dientes';
 /**
  * Metadatos y encuadre de un caso. Cada caso trae SU propio grado de armonicos y
  * su encuadre de camara, porque conviven campos en espacios distintos:
- *  - Teeth3DS+ conserva coordenadas en mm (no centrado) y color con armonicos.
+ *  - Poseidon3D conserva los mm, centrado y con y = hacia donde muerden los dientes, y su
+ *    color lleva armonicos.
  *  - Bite2Text esta normalizado a caja unidad y su color es RGB plano (grado 0).
  */
 /**
@@ -127,7 +128,7 @@ export interface CasoConfig {
  * superior se ve exactamente como una inferior, y nadie que no conozca el caso lo nota.
  *
  * Los valores escritos a mano se quedan como respaldo, no como estorbo: un caso sin
- * escaner etiquetado no puede medirlos, y en Teeth3DS+ o Bite2Text no hay sidecar
+ * escaner etiquetado no puede medirlos, y en Poseidon3D o Bite2Text no hay sidecar
  * ninguno.
  *
  * ⚠️ `distancia` solo encuadra con el campo vertical con que se calculo. El visor usa el
@@ -154,26 +155,29 @@ export function conEncuadre(caso: CasoConfig, encuadre?: EncuadreJSON): CasoConf
 
 export const CASOS: CasoConfig[] = [
   {
-    id: '01A6GW4A',
-    nombre: 'Teeth3DS+ · 01A6GW4A (inferior)',
+    id: 'P3D_000111',
+    nombre: 'Poseidon3D · 000111 (inferior)',
     arcada: 'lower',
-    ply: 'trained_3dgs.ply',
-    primitivas: 147_267,
-    psnrRetenidas: 32.49,
+    ply: 'poseidon3d_000111_lower.ply',
+    primitivas: 84_626,
+    psnrRetenidas: 35.99,
     vistasEntrenamiento: 462,
     vistasRetenidas: 66,
     iteraciones: 9_000,
     shGrado: 2,
-    // El campo conserva las coordenadas en mm de la malla (centroide ~[2,-0.6,-90.9]).
-    centro: [1.3, 16.3, -106.5],
+    // En mm y centrado: x = derecha-izquierda, y = hacia donde muerden los dientes, z = delante.
+    centro: [0, 0, 0],
     arriba: [0, 1, 0],
     direccionCamara: [0, 0.6225, 0.7825],
-    distanciaBase: 164,
+    distanciaBase: 82,
     umbralAlfa: 5,
     nota:
       'Receta de referencia: pérdida 0,8·L1 + 0,2·(1−SSIM), densificación y poda, ' +
-      'y armónicos esféricos de grado 2 — por eso el brillo cambia al girar.',
-    creditos: "Datos: Teeth3DS+ (Ben-Hamadou et al., MICCAI 3DTeethSeg'22), CC-BY 4.0.",
+      'y armónicos esféricos de grado 2 — por eso el brillo cambia al girar. ' +
+      'Los dos tonos separan diente y encía según las etiquetas del conjunto: el color no se ha medido.',
+    creditos:
+      'Datos: Poseidon3D (Kubík y Španěl, 2024), CC BY 4.0, doi:10.3390/bioengineering11101014. ' +
+      'Malla recortada, coloreada y convertida en gaussianas.',
   },
   {
     id: 'F1980',
@@ -203,7 +207,9 @@ export const CASOS: CasoConfig[] = [
       '1600 vistas Blender (EEVEE) a 1024 px → gsplat, pérdida 0,8·L1 + 0,2·(1−SSIM). ' +
       'Color RGB plano (grado 0): no cambia al girar. El color per-píxel exige ' +
       'fusión foto↔malla (fase posterior).',
-    creditos: 'Datos: Bite2Text (UNIMORE / Univ. Ferrara), CC-BY-SA 4.0 — derivado bajo la misma licencia.',
+    creditos:
+      'Datos: Bite2Text (UNIMORE / Univ. Ferrara), CC BY-NC-SA 4.0 — derivado bajo la misma licencia, ' +
+      'sin uso comercial.',
   },
   {
     id: 'ToothFairy2F_001',

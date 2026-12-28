@@ -2,7 +2,8 @@ Este repositorio contiene DOS cosas con licencias distintas. La de abajo cubre e
 codigo; los campos de gaussianas (`public/*.ply`) son obras derivadas de datasets
 con licencia propia y se rigen por ella. Ver ATTRIBUTIONS.md para el detalle por
 fichero: en particular, `public/bite2text_f1980_lower.ply` se distribuye bajo
-CC BY-SA 4.0 (compartir igual), no bajo la licencia MIT de aqui abajo.
+CC BY-NC-SA 4.0 (sin uso comercial y compartir igual), no bajo la licencia MIT de
+aqui abajo.
 
 --------------------------------------------------------------------------------
 

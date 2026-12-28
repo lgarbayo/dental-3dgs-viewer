@@ -35,7 +35,7 @@ export interface SplatViewerOptions {
  * Envuelve el visor de gaussian-splats-3d con el encuadre del caso.
  *
  * Carga el PLY *completo* (posicion, escala, rotacion, opacidad y color). El
- * grado de armonicos lo fija el caso: Teeth3DS+ trae 9 coeficientes por canal
+ * grado de armonicos lo fija el caso: Poseidon3D trae 9 coeficientes por canal
  * (grado 2); Bite2Text solo el DC (grado 0), color plano.
  */
 export class SplatViewer {
